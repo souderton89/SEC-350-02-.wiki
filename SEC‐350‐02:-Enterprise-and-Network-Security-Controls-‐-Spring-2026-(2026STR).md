@@ -1,32 +1,52 @@
-Deliverable 1:  Using rw01's web browser, go to champlain.edu.  Take a screenshot that shows your Proxmox console name and your browser window similar to the following screenshot.
+Set RW01-Hamed 
+Wheel does not work in ubuntu
 
 
 
-Deliverable 2.  Successfully ping google.com and provide a screenshot similar to the one below.
+You must do ``sudo usermod -aG sudo hamed``
+Use sudo to change password 
+
+FW01-Hamed
+Changing hostname
+
+configure
+set system host-name fw1-yourname
+commit
+save
+exit 
+ 
+Description for interfaces you have to do it for all 3 
+
+configure
+set interfaces ethernet eth0 description SEC350-WAN
+commit
+save
+Exit
+
+
+set interfaces ethernet eth1 address IPADDRESS/MASK    Make sure its IP and CIDR  
+
+Example
+
+If you need to delete: type bellow
+
+
+Set the router for the internet 
 
 
 
-Deliverable 3:  Provide a screenshot of a successful ping from web01 to 8.8.8.8 followed by a failed DNS lookup for [google.com](http://google.com/).
+WEB01
+Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29.  Ensure web01’s network adapter is on the SEC350-DMZ Network.
+
+Web01 is a Rocky and its the DMZ
+This it what it should look like
 
 
 
+You will need to tell welling web01 to connect to the FW DMZ interface to web 
+And the rules bellow needs to be set.
 
 
 
-Deliverable 4:  Submit a successful ping to google.com from web01, and make sure your hostname is correct as well.
+You should be able to ping 8.8.8.8 from the web 01
 
-
-
-Deliverable 5:  Submit a screenshot of your ifconfig followed by a successful ping to google.com from log01.
-
-
-
-Deliverable 6:  Submit a screenshot showing rw01 successfully browsing the test page on your httpd server.
-
-
-
-Deliverable 7:  Take a screenshot that shows the test message arriving in log01’s /var/log/messages file from web01.  It should look like the last line:
-
-
-
-Deliverable 8:  Provide a screenshot that shows this layered ssh session.  It should look similar to this:
