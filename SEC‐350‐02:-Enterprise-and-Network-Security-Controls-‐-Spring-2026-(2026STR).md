@@ -3,25 +3,26 @@ Wheel does not work in ubuntu
 
 
 
-You must do ``sudo usermod -aG sudo hamed``
+You must do 
+``sudo usermod -aG sudo hamed``
 Use sudo to change password 
 
 FW01-Hamed
 Changing hostname
 
-configure
-set system host-name fw1-yourname
-commit
-save
-exit 
+``configure``
+``set system host-name fw1-yourname``
+``commit``
+``save``
+``exit ``
  
 Description for interfaces you have to do it for all 3 
 
-configure
-set interfaces ethernet eth0 description SEC350-WAN
-commit
-save
-Exit
+``configure``
+``set interfaces ethernet eth0 description SEC350-WAN``
+``commit``
+``save``
+``Exit``
 
 
 set interfaces ethernet eth1 address IPADDRESS/MASK    Make sure its IP and CIDR  
