@@ -1,6 +1,7 @@
 Set RW01-Hamed 
 Wheel does not work in ubuntu
 
+<img width="1036" height="304" alt="image" src="https://github.com/user-attachments/assets/3e5793dc-8238-4109-a1e3-59dde9c593b0" />
 
 
 You must do 
@@ -23,11 +24,13 @@ Description for interfaces you have to do it for all 3
 ``commit``
 ``save``
 ``Exit``
+<img width="420" height="448" alt="image" src="https://github.com/user-attachments/assets/89b6f516-0ca8-4061-873b-f8b3b02b0814" />
 
 
-set interfaces ethernet eth1 address IPADDRESS/MASK    Make sure its IP and CIDR  
+``set interfaces ethernet eth1 address IPADDRESS/MASK``    Make sure its IP and CIDR  
 
 Example
+<img width="1261" height="65" alt="image" src="https://github.com/user-attachments/assets/6c6f6e7a-d292-46e0-9cbc-1465a3f66edb" />
 
 If you need to delete: type bellow
 
