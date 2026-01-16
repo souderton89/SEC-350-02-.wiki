@@ -34,9 +34,12 @@ Example
 
 If you need to delete: type bellow
 
+<img width="1263" height="69" alt="image" src="https://github.com/user-attachments/assets/f41e456b-bf9f-47ca-9d31-00dbb89a330c" />
+
 
 Set the router for the internet 
 
+<img width="1288" height="77" alt="image" src="https://github.com/user-attachments/assets/f5eac15d-be0d-4d22-a19b-af2f2b533e77" />
 
 
 WEB01
@@ -45,11 +48,13 @@ Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP
 Web01 is a Rocky and its the DMZ
 This it what it should look like
 
+<img width="735" height="455" alt="image" src="https://github.com/user-attachments/assets/b2d403e4-e0a8-4d01-8aee-814ffb25231c" />
 
 
 You will need to tell welling web01 to connect to the FW DMZ interface to web 
 And the rules bellow needs to be set.
 
+<img width="812" height="483" alt="image" src="https://github.com/user-attachments/assets/44e25237-0095-45e5-9562-9165b0f5cea6" />
 
 
 You should be able to ping 8.8.8.8 from the web 01
