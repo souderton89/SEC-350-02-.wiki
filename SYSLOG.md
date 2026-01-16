@@ -36,6 +36,7 @@ Create the following file: /etc/rsyslog.d/sec350.conf and restart rsyslog on web
 
 <img width="682" height="42" alt="image" src="https://github.com/user-attachments/assets/c08699dc-742f-4d7f-8be2-cbdbaa172a52" />
 
+## Bellow is the explanation of the above command 
 ``
 💡 the line in sec350.conf means:
 user=syslog facility
