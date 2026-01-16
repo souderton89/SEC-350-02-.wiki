@@ -29,3 +29,18 @@ Make sure port is listening
 
 ## rsyslog may not be installed and running on log01. If rsyslog is not present, figure out how to install it.
 
+## On Client WEB01
+
+Create the following file: /etc/rsyslog.d/sec350.conf and restart rsyslog on web01
+
+
+<img width="682" height="42" alt="image" src="https://github.com/user-attachments/assets/c08699dc-742f-4d7f-8be2-cbdbaa172a52" />
+
+
+💡 the line in sec350.conf means:
+user=syslog facility
+notice=syslog priority
+@=UDP, @@ means TCP, so we are only going to send UDP
+172.16.50.5=Remote Syslog Server
+
+
