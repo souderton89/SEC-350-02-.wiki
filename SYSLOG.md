@@ -1,5 +1,6 @@
 ## On the log server 
 Make sure the log ports are open
+
 ``firewall-cmd --permanent --add-port=514/udp``
 
 ``firewall-cmd --permanent --add-port=514/tcp``
