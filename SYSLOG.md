@@ -44,4 +44,7 @@ notice=syslog priority
 @=UDP, @@ means TCP, so we are only going to send UDP
 172.16.50.5=Remote Syslog Server``
 
+## Run the bellow command on the log server 
 
+this will show incomming logs from WEB01
+``log01, tail -f the /var/log/messages``
