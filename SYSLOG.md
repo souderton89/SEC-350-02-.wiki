@@ -48,13 +48,16 @@ notice=syslog priority
 
 this will show incoming logs from WEB01
 
-``log01, tail -f the /var/log/messages``
+``sudo tail -f the /var/log/messages``
+
+<img width="819" height="279" alt="image" src="https://github.com/user-attachments/assets/187da9bb-c85b-4832-a948-c32704b7c464" />
 
 ## on the WEB01 run
 
 logger -t test <what Ever the message is>
 
-<img width="483" height="42" alt="image" src="https://github.com/user-attachments/assets/9953c926-7b66-460f-b990-fd715d93cac4" />
+<img width="483" height="42" alt="image" src="https://github.com/user-attachments/assets/b55ddeb0-837b-40b6-90d0-6d3d661f7782" />
+
 
 
 
