@@ -8,7 +8,7 @@ WEB01-Hamed – Web server sending logs
 VyOS – Router providing NAT, DNS, and syslog forwarding
 Why High-Precision Timestamps Matter
 Accurate timestamps are critical in security investigations. Without consistent timestamps, correlating events across systems becomes unreliable. By default, rsyslog may not use high-precision timestamps, which can lead to confusion during incident analysis.
-Step 1 – Modify rsyslog Configuration (RW01)
+## Step 1 – Modify rsyslog Configuration (RW01)
 We comment out a specific line in the main rsyslog.conf file to enable high-precision timestamps.
 
 This step ensures rsyslog does not override timestamp precision defaults.
@@ -18,13 +18,13 @@ After making the change, restart rsyslog:
 systemctl restart rsyslog
 
 Restarting the service reloads the configuration so changes take effect.
-Step 2 – Repeat rsyslog Configuration (LOG01 & WEB01)
+## Step 2 – Repeat rsyslog Configuration (LOG01 & WEB01)
 The same rsyslog configuration change must be applied to LOG01 and WEB01. This ensures all systems generate logs with consistent timestamp formats.
 
 After editing the configuration file, restart rsyslog on each system:
 
 systemctl restart rsyslog
-Step 3 – Configure NAT on VyOS
+## Step 3 – Configure NAT on VyOS
 NAT is required so internal systems can communicate externally.
 
 Commands explained:
@@ -35,7 +35,7 @@ set nat source rule 20 translation address masquerade – hides internal IPs beh
 
 commit – applies configuration
 save – saves configuration permanently
-Step 4 – Configure DNS Forwarding on VyOS
+## Step 4 – Configure DNS Forwarding on VyOS
 DNS forwarding allows internal hosts to resolve domain names.
 
 set service dns forwarding listen-address 172.16.50.2 – VyOS listens on this IP
@@ -44,13 +44,14 @@ set service dns forwarding system – uses system resolvers
 
 commit
 save
-Step 5 – Prepare LOG01 for Remote Logging
+## Step 5 – Prepare LOG01 for Remote Logging
 Navigate to the rsyslog configuration directory:
 
 cd /etc/rsyslog.d
 
 Download the SEC350 rsyslog configuration file:
 
+``sudo apt install wget tree -y``
 sudo wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
 
 View the file to confirm contents:
@@ -60,13 +61,13 @@ cat 03-sec350.conf
 Restart rsyslog so the new configuration loads:
 
 systemctl restart rsyslog
-Step 6 – Test Logging from WEB01
+## Step 6 – Test Logging from WEB01
 Send a test log message from WEB01:
 
 logger -t I am testing rsyslog from web01
 
 The logger command manually generates a syslog message with a custom tag.
-Step 7 – Verify Logs on LOG01
+## Step 7 – Verify Logs on LOG01
 List received logs:
 
 ls -lR --color /var/log/remote-syslog/
