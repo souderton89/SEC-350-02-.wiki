@@ -1,4 +1,4 @@
-SEC350 Lab 2 – Timezones & Centralized Logging (Complete Guide)
+## SEC350 Lab 2 – Timezones & Centralized Logging (Complete Guide)
 Purpose of This Lab
 This lab walks through configuring accurate timestamps and centralized logging using rsyslog. You will ensure logs across multiple systems use consistent timestamps, forward logs to a central log server, and verify authentication logs are properly collected for security monitoring.
 Systems Involved
