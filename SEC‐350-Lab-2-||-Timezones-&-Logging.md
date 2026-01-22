@@ -2,6 +2,7 @@
 Purpose of This Lab
 This lab walks through configuring accurate timestamps and centralized logging using rsyslog. You will ensure logs across multiple systems use consistent timestamps, forward logs to a central log server, and verify authentication logs are properly collected for security monitoring.
 
+## Draiw.io
 https://app.diagrams.net/#G1OggBadDAhAg22VLc18fqspQhbc3P3gkq#%7B%22pageId%22%3A%22HGdGVCfENq-A5st4Z69z%22%7D 
 
 Systems Involved
