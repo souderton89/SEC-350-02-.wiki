@@ -1,6 +1,11 @@
 Lab 03 – Segmentation (Simple Guide)
 Goal
 
+https://app.diagrams.net/#G1OggBadDAhAg22VLc18fqspQhbc3P3gkq#%7B%22pageId%22%3A%22HGdGVCfENq-A5st4Z69z%22%7D 
+
+<img width="1133" height="795" alt="image" src="https://github.com/user-attachments/assets/dfd25442-be13-4c78-a8f8-437c74ddcd06" />
+
+
 Add MGMT network
 
 Add FW02 (MGMT firewall)
