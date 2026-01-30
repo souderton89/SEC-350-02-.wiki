@@ -112,7 +112,7 @@ FW01: delete syslog host 172.16.50.5
 
 web01: remove rsyslog drop-in from /etc/rsyslog.d
 
-6️⃣ Deliverables
+## 6 Deliverables
 
 Screenshots of connectivity
 
