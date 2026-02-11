@@ -17,16 +17,16 @@ If connectivity is already broken before firewall configuration, troubleshooting
 ## FW01 – Zone-Based Firewall Configuration
 ## Task 1 – Create Firewall Zones and Link Interfaces
 Commands
-set firewall zone WAN
-set firewall zone DMZ
-set firewall zone LAN
+``set firewall zone WAN``
+``set firewall zone DMZ``
+``set firewall zone LAN``
 
-set firewall zone WAN member interface eth0
-set firewall zone DMZ member interface eth1
-set firewall zone LAN member interface eth2
+``set firewall zone WAN member interface eth0``
+``set firewall zone DMZ member interface eth1``
+``set firewall zone LAN member interface eth2``
 
-commit
-save
+``commit``
+``save``
 
 What This Does
 
@@ -54,11 +54,11 @@ save → makes it persistent
 
 ## Task 2 – Default Drop + Logging (WAN ↔ DMZ)
 Step 1 – Create Firewall Policies
-set firewall ipv4 name WAN-to-DMZ default-action drop
-set firewall ipv4 name DMZ-to-WAN default-action drop
+``set firewall ipv4 name WAN-to-DMZ default-action drop``
+``set firewall ipv4 name DMZ-to-WAN default-action drop``
 
-set firewall ipv4 name WAN-to-DMZ default-log
-set firewall ipv4 name DMZ-to-WAN default-log
+``set firewall ipv4 name WAN-to-DMZ default-log``
+``set firewall ipv4 name DMZ-to-WAN default-log``
 
 What This Does
 
@@ -69,11 +69,11 @@ Logs dropped packets
 This is a secure baseline.
 
 Assign Firewalls to Zones
-set firewall zone WAN from DMZ firewall name DMZ-to-WAN
-set firewall zone DMZ from WAN firewall name WAN-to-DMZ
+``set firewall zone WAN from DMZ firewall name DMZ-to-WAN``
+``set firewall zone DMZ from WAN firewall name WAN-to-DMZ``
 
-commit
-save
+``commit``
+``save``
 
 
 Now:
@@ -92,11 +92,11 @@ Check rule hits:
 
 show firewall ipv4 name WAN-to-DMZ
 
-🌐 Allow HTTP from WAN to DMZ (Web Server)
-``set firewall ipv4 name WAN-to-DMZ rule 10 action accept
-set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3
-set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp
-set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80``
+## Allow HTTP from WAN to DMZ (Web Server)
+``set firewall ipv4 name WAN-to-DMZ rule 10 action accept``
+``set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3``
+``set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp``
+``set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80``
 
 What This Does
 
@@ -110,9 +110,9 @@ Port 80 (HTTP)
 
 Only HTTP is allowed — nothing else.
 
-🔁 Allow Return Traffic (DMZ → WAN)
-set firewall ipv4 name DMZ-to-WAN rule 1 action accept
-set firewall ipv4 name DMZ-to-WAN rule 1 state established enable
+## Allow Return Traffic (DMZ → WAN)
+``set firewall ipv4 name DMZ-to-WAN rule 1 action accept``
+``set firewall ipv4 name DMZ-to-WAN rule 1 state established enable``
 
 Why This Is Critical
 
@@ -126,19 +126,19 @@ state established allows response packets.
 
 This is stateful firewall behavior.
 
-🖥 LAN ↔ DMZ Rules
+## LAN ↔ DMZ Rules
 Default Drop + Logging
-set firewall ipv4 name LAN-to-DMZ default-action drop
-set firewall ipv4 name DMZ-to-LAN default-action drop
+``set firewall ipv4 name LAN-to-DMZ default-action drop``
+``set firewall ipv4 name DMZ-to-LAN default-action drop``
 
-set firewall ipv4 name LAN-to-DMZ default-log
-set firewall ipv4 name DMZ-to-LAN default-log
+``set firewall ipv4 name LAN-to-DMZ default-log``
+``set firewall ipv4 name DMZ-to-LAN default-log``
 
 Assign to Zones
-set firewall zone LAN from DMZ firewall name DMZ-to-LAN
-set firewall zone DMZ from LAN firewall name LAN-to-DMZ
+``set firewall zone LAN from DMZ firewall name DMZ-to-LAN``
+``set firewall zone DMZ from LAN firewall name LAN-to-DMZ``
 
-🔐 Allow Wazuh Agent Communication
+## Allow Wazuh Agent Communication
 set firewall ipv4 name DMZ-to-LAN rule 10 description "Wazuh Agent communication with wazuh server"
 set firewall ipv4 name DMZ-to-LAN rule 10 action accept
 set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
