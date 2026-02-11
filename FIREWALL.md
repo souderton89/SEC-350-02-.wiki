@@ -139,11 +139,11 @@ Assign to Zones
 ``set firewall zone DMZ from LAN firewall name LAN-to-DMZ``
 
 ## Allow Wazuh Agent Communication
-set firewall ipv4 name DMZ-to-LAN rule 10 description "Wazuh Agent communication with wazuh server"
-set firewall ipv4 name DMZ-to-LAN rule 10 action accept
-set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
-set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp
-set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514-1515
+``set firewall ipv4 name DMZ-to-LAN rule 10 description "Wazuh Agent communication with wazuh server"``
+``set firewall ipv4 name DMZ-to-LAN rule 10 action accept``
+``set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10``
+``set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp``
+``set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514-1515``
 
 
 Allows:
@@ -153,40 +153,40 @@ Agents → Wazuh server
 Ports 1514–1515
 
 Allow Return Traffic
-set firewall ipv4 name LAN-to-DMZ rule 1 action accept
-set firewall ipv4 name LAN-to-DMZ rule 1 state established
+``set firewall ipv4 name LAN-to-DMZ rule 1 action accept``
+``set firewall ipv4 name LAN-to-DMZ rule 1 state established``
 
 🌎 LAN ↔ WAN Configuration
 Assign Firewalls
-set firewall zone WAN from LAN firewall name LAN-to-WAN
-set firewall zone LAN from WAN firewall name WAN-to-LAN
+``set firewall zone WAN from LAN firewall name LAN-to-WAN``
+``set firewall zone LAN from WAN firewall name WAN-to-LAN``
 
 Default Drop + Logging
-set firewall ipv4 name LAN-to-WAN default-action drop
-set firewall ipv4 name WAN-to-LAN default-action drop
+``set firewall ipv4 name LAN-to-WAN default-action drop``
+``set firewall ipv4 name WAN-to-LAN default-action drop``
 
-set firewall ipv4 name LAN-to-WAN default-log
-set firewall ipv4 name WAN-to-LAN default-log
+``set firewall ipv4 name LAN-to-WAN default-log``
+``set firewall ipv4 name WAN-to-LAN default-log``
 
 Allow Outbound + Return
-set firewall ipv4 name LAN-to-WAN rule 1 action accept
-set firewall ipv4 name WAN-to-LAN rule 1 action accept
-set firewall ipv4 name WAN-to-LAN rule 1 state established
+``set firewall ipv4 name LAN-to-WAN rule 1 action accept``
+``set firewall ipv4 name WAN-to-LAN rule 1 action accept``
+``set firewall ipv4 name WAN-to-LAN rule 1 state established``
 
 
 LAN can initiate.
 WAN can only respond.
 
-🧩 Additional LAN → DMZ Rules
+## Additional LAN → DMZ Rules
 Allow HTTP
-set firewall ipv4 name LAN-to-DMZ rule 20 description "LAN to access web"
-set firewall ipv4 name LAN-to-DMZ rule 20 action accept
-set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.3
-set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
-set firewall ipv4 name LAN-to-DMZ rule 20 destination port 80
+``set firewall ipv4 name LAN-to-DMZ rule 20 description "LAN to access web"``
+``set firewall ipv4 name LAN-to-DMZ rule 20 action accept``
+``set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.3``
+``set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp``
+``set firewall ipv4 name LAN-to-DMZ rule 20 destination port 80``
 
 Allow SSH
-set firewall ipv4 name LAN-to-DMZ rule 30 description "LAN to access ssh"
+``set firewall ipv4 name LAN-to-DMZ rule 30 description "LAN to access ssh"
 set firewall ipv4 name LAN-to-DMZ rule 30 action accept
 set firewall ipv4 name LAN-to-DMZ rule 30 destination address 172.16.50.3
 set firewall ipv4 name LAN-to-DMZ rule 30 protocol tcp
