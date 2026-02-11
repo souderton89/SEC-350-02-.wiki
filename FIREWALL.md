@@ -206,7 +206,7 @@ Saves output locally
 
 Very useful for backups and GitHub documentation.
 
-🧱 FW02 – LAN ↔ MGMT Firewall
+## FW02 – LAN ↔ MGMT Firewall
 Create Zones
 ``set firewall zone LAN``
 ``set firewall zone MGMT``
