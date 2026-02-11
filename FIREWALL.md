@@ -186,14 +186,14 @@ Allow HTTP
 ``set firewall ipv4 name LAN-to-DMZ rule 20 destination port 80``
 
 Allow SSH
-``set firewall ipv4 name LAN-to-DMZ rule 30 description "LAN to access ssh"
-set firewall ipv4 name LAN-to-DMZ rule 30 action accept
-set firewall ipv4 name LAN-to-DMZ rule 30 destination address 172.16.50.3
-set firewall ipv4 name LAN-to-DMZ rule 30 protocol tcp
-set firewall ipv4 name LAN-to-DMZ rule 30 destination port 22
+``set firewall ipv4 name LAN-to-DMZ rule 30 description "LAN to access ssh"``
+``set firewall ipv4 name LAN-to-DMZ rule 30 action accept``
+``set firewall ipv4 name LAN-to-DMZ rule 30 destination address 172.16.50.3``
+``set firewall ipv4 name LAN-to-DMZ rule 30 protocol tcp``
+``set firewall ipv4 name LAN-to-DMZ rule 30 destination port 22``
 
-📤 Export Configuration to Local Machine
-ssh -t hamed@172.16.150.3 "show configuration commands" > vyos-output.txt
+## Export Configuration to Local Machine
+``ssh -t hamed@172.16.150.3 "show configuration commands" > vyos-output.txt``
 
 
 This:
@@ -208,49 +208,49 @@ Very useful for backups and GitHub documentation.
 
 🧱 FW02 – LAN ↔ MGMT Firewall
 Create Zones
-set firewall zone LAN
-set firewall zone MGMT
+``set firewall zone LAN``
+``set firewall zone MGMT``
 
-set firewall zone LAN member interface eth0
-set firewall zone MGMT member interface eth1
+``set firewall zone LAN member interface eth0``
+``set firewall zone MGMT member interface eth1``
 
 Default Drop + Logging
-set firewall ipv4 name LAN-to-MGMT default-action drop
-set firewall ipv4 name MGMT-to-LAN default-action drop
+``set firewall ipv4 name LAN-to-MGMT default-action drop``
+``set firewall ipv4 name MGMT-to-LAN default-action drop``
 
-set firewall ipv4 name LAN-to-MGMT default-log
-set firewall ipv4 name MGMT-to-LAN default-log
+``set firewall ipv4 name LAN-to-MGMT default-log``
+``set firewall ipv4 name MGMT-to-LAN default-log``
 
 Allow LAN → Wazuh Ports
-set firewall ipv4 name LAN-to-MGMT rule 10 action accept
-set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 10 source address 172.16.150.0/24
-set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10
-set firewall ipv4 name LAN-to-MGMT rule 10 destination port '1514,1515'
+``set firewall ipv4 name LAN-to-MGMT rule 10 action accept``
+``set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp``
+``set firewall ipv4 name LAN-to-MGMT rule 10 source address 172.16.150.0/24``
+``set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10``
+``set firewall ipv4 name LAN-to-MGMT rule 10 destination port '1514,1515'``
 
 Allow SSH
-set firewall ipv4 name LAN-to-MGMT rule 30 action accept
-set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 30 source address 172.16.150.10
-set firewall ipv4 name LAN-to-MGMT rule 30 destination address 172.16.200.10
-set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22
+``set firewall ipv4 name LAN-to-MGMT rule 30 action accept``
+``set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp``
+``set firewall ipv4 name LAN-to-MGMT rule 30 source address 172.16.150.10``
+``set firewall ipv4 name LAN-to-MGMT rule 30 destination address 172.16.200.10``
+``set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22``
 
 Allow HTTPS
-set firewall ipv4 name LAN-to-MGMT rule 20 action accept
-set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
-set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
-set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
-set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443
+``set firewall ipv4 name LAN-to-MGMT rule 20 action accept``
+``set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp``
+``set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10``
+``set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10``
+``set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443``
 
 Allow Return Traffic (MGMT → LAN)
-set firewall ipv4 name MGMT-to-LAN rule 1 action accept
-set firewall ipv4 name MGMT-to-LAN rule 1 state established
-set firewall ipv4 name MGMT-to-LAN rule 1 state related
+``set firewall ipv4 name MGMT-to-LAN rule 1 action accept``
+``set firewall ipv4 name MGMT-to-LAN rule 1 state established``
+``set firewall ipv4 name MGMT-to-LAN rule 1 state related``
 
 
 This allows replies only.
 
-🔐 Security Concepts Demonstrated
+## Security Concepts Demonstrated
 
 This lab demonstrates:
 
