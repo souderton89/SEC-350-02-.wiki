@@ -52,7 +52,7 @@ save → makes it persistent
 
 ## VyOS zones allow you to define policies between security areas instead of interface-to-interface rules.
 
-🔒 Task 2 – Default Drop + Logging (WAN ↔ DMZ)
+## Task 2 – Default Drop + Logging (WAN ↔ DMZ)
 Step 1 – Create Firewall Policies
 set firewall ipv4 name WAN-to-DMZ default-action drop
 set firewall ipv4 name DMZ-to-WAN default-action drop
@@ -93,10 +93,10 @@ Check rule hits:
 show firewall ipv4 name WAN-to-DMZ
 
 🌐 Allow HTTP from WAN to DMZ (Web Server)
-set firewall ipv4 name WAN-to-DMZ rule 10 action accept
+``set firewall ipv4 name WAN-to-DMZ rule 10 action accept
 set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3
 set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp
-set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80``
 
 What This Does
 
