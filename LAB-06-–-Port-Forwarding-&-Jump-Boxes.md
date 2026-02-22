@@ -1,120 +1,80 @@
-✅ LAB 06 – Port Forwarding & Jump Boxes
+## Lab 06 – Port Forwarding & Jump Boxes
 
-Beginner-Friendly + Technically Accurate Guide
+This guide walks through:
 
-## Part 1 – Removing the Static Route on rw01
-🔎 What the Lab Is Testing
+Removing static routes
 
-The lab states that rw01 knows too much about the internal DMZ network 
+Configuring NAT port forwarding
 
-Copy of Lab 06 __ Port Forwardi…
+Deploying a Jump Box in the DMZ
 
-That means:
+Creating SSH key-based authentication
 
-rw01 should NOT have a direct static route to the DMZ.
+Forwarding SSH from WAN to Jump
 
-Instead, traffic should go through NAT on fw01.
+Adjusting firewall rules properly
 
-🔧 What You Did (Correct Concept)
+## Removing the Static Route on rw01
 
-You removed the static route from rw01.
+rw01 should NOT directly know how to reach the DMZ network.
+Instead, access should happen through NAT on the firewall.
 
-To verify:
-
+Check existing routes
 ip route
-What This Command Does
 
-Shows current routing table
+If you see a route to 172.16.50.0/29, remove it.
 
-Confirms DMZ network route is gone
+Remove the static route
+sudo ip route del 172.16.50.0/29
+Verify removal
+ip route
 
-If you still saw something like:
+The DMZ network should no longer appear.
 
-172.16.50.0/29 via ...
+## Port Forwarding HTTP (WAN → web01)
 
-That means the route still exists.
+We will forward traffic hitting fw01’s WAN interface (eth0) on port 80 to web01 (172.16.50.3).
 
-## Part 2 – Port Forwarding HTTP (TCP/80 → web01)
-🔎 What the Lab Wants 
+Enter configuration mode on fw01:
 
-Copy of Lab 06 __ Port Forwardi…
-
-Forward traffic hitting:
-
-fw01 WAN interface (eth0)
-
-Destination port 80
-
-To:
-
-web01 (172.16.50.3)
-
-Port 80
-
-VyOS NAT Destination Rule
-
-You configured:
-
-set nat destination rule 10 description "HTTP—---->DMZ"
+configure
+Create NAT Destination Rule
+set nat destination rule 10 description "HTTP -> web01"
 set nat destination rule 10 inbound-interface name eth0
-set nat destination rule 10 translation address 172.16.50.3
+set nat destination rule 10 protocol tcp
 set nat destination rule 10 destination port 80
-set nat destination rule 10 protocol tcp 
+set nat destination rule 10 translation address 172.16.50.3
 set nat destination rule 10 translation port 80
-🔍 What Each Line Means
+Commit and Save
+commit
+save
+exit
+What This Does
 
-set nat destination rule 10 description
-→ Label for organization.
+Traffic arrives on eth0
 
-inbound-interface name eth0
-→ Traffic must arrive on WAN.
+If TCP and port 80
 
-translation address 172.16.50.3
-→ Send traffic to web01.
+It gets rewritten to 172.16.50.3
 
-destination port 80
-→ Match incoming port 80 traffic.
+Port remains 80
 
-protocol tcp
-→ Only match TCP.
+Web server responds normally
 
-translation port 80
-→ Keep same port internally.
-
-🔥 What This Accomplishes
-
-When someone runs:
+You can test from rw01:
 
 curl http://<fw01-eth0-ip>
+## Creating the Jump Box
 
-It is silently redirected to web01.
+The jump server lives in the DMZ and will be the only externally exposed SSH host.
 
-This satisfies Deliverable 2 
+Set Static IP with Netplan
 
-Copy of Lab 06 __ Port Forwardi…
+Edit:
 
-## Part 3 – Creating the Jump Box
-
-Lab Requirements 
-
-Copy of Lab 06 __ Port Forwardi…
-
-:
-
-IP: 172.16.50.4/29
-
-Network: DMZ
-
-Hostname: jump-yourname
-
-Named sudo user
-
-Can curl web01
-
-Netplan Configuration (Example)
 sudo nano /etc/netplan/01-netcfg.yaml
 
-Example:
+Example configuration:
 
 network:
   version: 2
@@ -130,48 +90,43 @@ network:
 Apply:
 
 sudo netplan apply
-## Part 4 – Dedicated SSH Key on rw01
+Set Hostname
+sudo hostnamectl set-hostname jump-yourname
 
-Lab specifically says 
+Verify:
 
-Copy of Lab 06 __ Port Forwardi…
+hostname
+## Create Administrative User on Jump
 
-:
+Create your named sudo user:
 
-Must NOT use default key name
+sudo adduser yourname
+sudo usermod -aG sudo yourname
+## Generate Dedicated SSH Key on rw01
 
-Must include comment
+The key must:
 
-Must include passphrase
+Not use default name
 
-Correct Key Creation
+Include comment
+
+Include passphrase
+
+Run on rw01:
+
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/jump_access_key -C "Key for SSH access to jump"
 
-You must enter a passphrase.
+When prompted, enter a passphrase.
 
 This creates:
 
-jump_access_key
+jump_access_key (private)
 
-jump_access_key.pub
+jump_access_key.pub (public)
 
-## Part 5 – Creating Passwordless User on jump
+## Create Passwordless User on Jump
 
-Lab wants 
-
-Copy of Lab 06 __ Port Forwardi…
-
-:
-
-User: yourname-jump
-
-NO password login
-
-Login via SSH key only
-
-On jump
-
-Create user:
+On jump:
 
 sudo useradd -m -s /bin/bash yourname-jump
 
@@ -179,133 +134,100 @@ Create SSH directory:
 
 sudo mkdir /home/yourname-jump/.ssh
 sudo chmod 700 /home/yourname-jump/.ssh
-Copy Public Key From rw01
+## Copy Public Key to Jump
 
-Best method:
-
-ssh-copy-id -i ~/.ssh/jump_access_key.pub yourname-jump@jump
-
-OR manual:
+From rw01:
 
 scp ~/.ssh/jump_access_key.pub yourname-jump@jump:/tmp/
 
-Then on jump:
+On jump:
 
 sudo mv /tmp/jump_access_key.pub /home/yourname-jump/.ssh/authorized_keys
 sudo chmod 600 /home/yourname-jump/.ssh/authorized_keys
 sudo chown -R yourname-jump:yourname-jump /home/yourname-jump/.ssh
-## Part 6 – Port Forward TCP/22 → Jump
+## Port Forward SSH (TCP/22 → Jump)
 
-Lab Requirement 
+On fw01:
 
-Copy of Lab 06 __ Port Forwardi…
-
-:
-
-Forward SSH from WAN to jump.
-
-VyOS NAT Rule
-set nat destination rule 20 description "RW01—---->Jumper"
+configure
+set nat destination rule 20 description "SSH -> Jump"
 set nat destination rule 20 inbound-interface name eth0
-set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 protocol tcp
 set nat destination rule 20 destination port 22
-set nat destination rule 20 protocol tcp 
+set nat destination rule 20 translation address 172.16.50.4
 set nat destination rule 20 translation port 22
-Firewall Rule
+## Allow WAN to DMZ SSH
 set firewall ipv4 name WAN-to-DMZ rule 20 action accept
-set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
 set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
+set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
 set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
-## Part 7 – SSH From rw01
 
-Important:
+Commit:
+
+commit
+save
+exit
+## Adjust LAN-to-DMZ SSH Access
+
+Allow mgmt01 to SSH into any DMZ host:
+
+configure
+set firewall ipv4 name LAN-to-DMZ rule 40 description "LAN ssh to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 40 action accept
+set firewall ipv4 name LAN-to-DMZ rule 40 protocol tcp
+set firewall ipv4 name LAN-to-DMZ rule 40 destination address 172.16.50.0/29
+set firewall ipv4 name LAN-to-DMZ rule 40 destination port 22
+
+Commit:
+
+commit
+save
+exit
+## Test SSH Through Firewall
+
+From rw01:
 
 ssh -i ~/.ssh/jump_access_key yourname-jump@<fw01-eth0-ip>
 
-It should:
+You should:
 
-Prompt for key passphrase
+Be prompted for key passphrase
 
-NOT prompt for password
+Not be prompted for password
 
-Log you in
+Successfully log in
 
-This satisfies Deliverable 4 
+If you get:
 
-Copy of Lab 06 __ Port Forwardi…
+“REMOTE HOST IDENTIFICATION HAS CHANGED”
 
-## Part 8 – LAN to DMZ SSH Rule
+Fix it:
 
-Lab Requirement 
+rm ~/.ssh/known_hosts
+## Restrict fw01 SSH to LAN Interface Only
 
-Copy of Lab 06 __ Port Forwardi…
+On fw01:
 
-:
+set service ssh listen-address 172.16.150.2
 
-mgmt01 must SSH into any DMZ host.
+This prevents SSH from listening on WAN.
 
-You added:
+Commit:
 
-set firewall ipv4 name LAN-to-DMZ rule 40 description "LAN—--ssh-->DMZ"
-set firewall ipv4 name LAN-to-DMZ rule 40 action accept
-set firewall ipv4 name LAN-to-DMZ rule 40 destination address 172.16.50.0/29
-set firewall ipv4 name LAN-to-DMZ rule 40 protocol tcp
-set firewall ipv4 name LAN-to-DMZ rule 40 destination port 22
+commit
+save
+## Wazuh Agent Installation on Jump
 
-This is correct.
+Download on mgmt01:
 
-🔎 Where Your GitHub Guide Needs Improvement
+wget <wazuh-agent-package>
 
-From your GitHub version 
+Copy to jump:
 
-GITHUB SEC350 Lab 06 __ Port Fo…
+scp wazuh-agent.deb yourname@jump:/tmp/
 
-:
+On jump:
 
-Problems:
-
-Commands are dumped without explanation.
-
-No clear separation between:
-
-NAT
-
-Firewall
-
-SSH
-
-User creation
-
-Missing explanation of WHY.
-
-Missing SSH key creation section.
-
-No clear flow for Deliverables.
-
-🔥 What You Did Correctly
-
-NAT syntax is correct.
-
-Firewall rules mostly correct.
-
-SSH permissions mostly correct.
-
-Structure is salvageable.
-
-🚨 Biggest Risk in Your Guide
-
-This line:
-
-sudo cp /home/jumper/SEC-350-02-/RW01-jumper/debian /home/sys265/.ssh/authorized_keys
-
-This is dangerous because:
-
-It overwrites authorized_keys.
-
-It assumes file path.
-
-It is not explained.
-
-It is not dynamic.
-
-Your professor likely wants you to understand public key flow — not copy random repo files.
+sudo dpkg -i /tmp/wazuh-agent.deb
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
