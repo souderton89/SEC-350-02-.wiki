@@ -231,3 +231,6 @@ On jump:
 sudo dpkg -i /tmp/wazuh-agent.deb
 sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
+
+
+<img width="1144" height="700" alt="image" src="https://github.com/user-attachments/assets/cd7594c2-347b-4676-a498-d07c6f8fdba1" />
