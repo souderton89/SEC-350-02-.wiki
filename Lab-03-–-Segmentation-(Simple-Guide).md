@@ -127,6 +127,13 @@ Export firewall configs:
 
 show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"
 
+<img width="1340" height="53" alt="image" src="https://github.com/user-attachments/assets/7892f74c-1007-4770-a3aa-faa2fc90e36c" />
+
+
+<img width="759" height="84" alt="image" src="https://github.com/user-attachments/assets/16d08615-5beb-401e-a603-3e8c58a3530f" />
+
+
+
 
 Upload configs + updated network diagram to GitHub
 
