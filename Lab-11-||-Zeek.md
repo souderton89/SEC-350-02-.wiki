@@ -131,3 +131,9 @@ View HTTP logs | cat http.log
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+
+
+
+
+<img width="1439" height="893" alt="image" src="https://github.com/user-attachments/assets/5da3e921-f5f6-4bdf-9ad0-7fc7260249c8" />
