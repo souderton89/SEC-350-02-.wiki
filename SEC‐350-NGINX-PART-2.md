@@ -8,10 +8,10 @@ scp user@AD01-HAMED:C:/nginx.crt ~/nginx.crt
 
 # Copy key and cert to ssl directory
 sudo cp nginx.crt /etc/nginx/ssl/nginx.crt
-sudo cp nginx.key /etc/nginx/ssl/nginx.key
+sudo cp nginx.key /etc/nginx/ssl/private/nginx.key
 
 # Set secure permissions
-sudo chmod 600 /etc/nginx/ssl/nginx.key
+sudo chmod 600 /etc/nginx/ssl/private/nginx.key
 sudo chmod 644 /etc/nginx/ssl/nginx.crt
 
 # Verify
@@ -49,7 +49,7 @@ server {
     server_name nginx01-hamed.hamed.local;
 
     ssl_certificate     /etc/nginx/ssl/nginx.crt;
-    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+    ssl_certificate_key /etc/nginx/ssl/private/nginx.key;
 
     root /var/www/html;
     index index.html;
