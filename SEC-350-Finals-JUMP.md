@@ -45,15 +45,48 @@ sudo chown -R hamed-adm:hamed-adm /home/hamed-adm/.ssh
 
 ## Step 2 — Lock Down the Default Guest Account (Evidence)
 
-```bash
-# Lock the default guest account
-sudo passwd -l guest
+The goal is to prove that no default/pre-existing guest account can be used to log in — only your named accounts should be accessible.
 
-# Verify it is locked (should show 'L' in the second field)
-sudo passwd -S guest
+### Check if default guest account exists
+
+```bash
+sudo passwd -l guest
 ```
 
-> **Evidence:** The `L` flag in `passwd -S` output confirms the account is locked and cannot be used for login.
+If the output is `passwd: user 'guest' does not exist`, the account was never created. This itself is valid evidence.
+
+### Check for pre-existing accounts (e.g., champuser)
+
+Your professor may have pre-created a default account (e.g., `champuser`) to simulate a default guest account. Check and lock it:
+
+```bash
+# Lock the pre-existing default account
+sudo passwd -l champuser
+
+# Verify it is locked (should show 'L' in the second field)
+sudo passwd -S champuser
+```
+
+Example output confirming locked status:
+```
+champuser L 2025-05-21 0 99999 7 -1
+```
+
+> **Evidence:** The `L` flag in `passwd -S` output confirms the account is locked and cannot be used for login — no password will be accepted, even if someone knows the username.
+
+### What "locked" means
+
+A locked account still exists in the system but is **deadbolted** — SSH and login attempts will be rejected regardless of what password is tried. This is a security best practice to prevent attackers from exploiting known default accounts.
+
+### Note on your named guest account (hamed-guest)
+
+Your named guest account (`hamed-guest`) will also show `L` in `passwd -S` — this is **expected and correct**. Since it uses **passwordless SSH key authentication**, the password lock does not affect it. The SSH certificate bypasses password authentication entirely.
+
+```bash
+# Verify hamed-guest status
+sudo passwd -S hamed-guest
+# Output: hamed-guest L ... (L is fine — SSH key auth is used instead)
+```
 
 ---
 
@@ -139,11 +172,13 @@ Host jump-adm
 ## Step 7 — Test Passwordless SSH
 
 ### Traveler → Guest Jump Account
+
 ```powershell
 ssh jump-guest
 ```
 
 ### MGMT VM → Admin Jump Account
+
 ```powershell
 ssh jump-adm
 ```
@@ -158,3 +193,7 @@ Both should connect **without prompting for a password**.
 |-------------|--------------|
 | Named guest account exists | `id hamed-guest` on jump server |
 | Named admin account exists | `id hamed-adm` on jump server |
+| Default guest account locked/absent | `sudo passwd -S champuser` shows `L`, or `sudo passwd -l guest` shows user does not exist |
+| hamed-guest passwordless SSH works | `ssh jump-guest` connects without password prompt |
+| hamed-adm passwordless SSH works | `ssh jump-adm` connects without password prompt |
+
