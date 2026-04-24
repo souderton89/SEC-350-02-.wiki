@@ -103,6 +103,9 @@ Add the following lines:
 ```
 TrustedUserCAKeys /etc/ssh/ca.pub
 PasswordAuthentication no
+
+PubkeyAcceptedAlgorithms +ssh-rsa-cert-v01@openssh.com
+PubkeyAcceptedAlgorithms +ssh-rsa-cert-v01@openssh.com
 ```
 
 Restart SSH:
