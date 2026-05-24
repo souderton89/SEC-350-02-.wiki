@@ -3,9 +3,9 @@
 ## Environment
 | Interface | IP | Role |
 |---|---|---|
-| eth0 | 192.168.50.12/24 | WAN |
-| eth1 | 172.16.55.2/28 | DMZ |
-| eth2 | 172.16.55.2/28 | LAN |
+| eth0 | 192.168.12.12/24 | WAN |
+| eth1 | 172.19.5.2/28 | DMZ |
+| eth2 | 172.19.5.2/28 | LAN |
 
 > **VyOS Version:** 2025.11 (Circinus) — uses `firewall ipv4` syntax
 
@@ -13,8 +13,8 @@
 
 ## Problem
 DMZ devices were able to SSH into:
-- The firewall itself (`172.16.50.2`, `172.16.55.2`)
-- The WAN gateway (`192.168.50.1`)
+- The firewall itself (`172.19.5.2`, `172.19.5.2`)
+- The WAN gateway (`192.168.12.1`)
 
 ---
 
